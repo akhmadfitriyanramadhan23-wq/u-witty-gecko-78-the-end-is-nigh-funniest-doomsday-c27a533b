@@ -10,6 +10,14 @@ const ENTRY =
 
 const MAX_CHARS = 200;
 
+// The line must carry both halves the judge scores: a four-digit year (the
+// predicted date) and the " — " separator before the funny reason. Fail loudly
+// here instead of submitting a gateless line.
+const DATE_PATTERN = /20\d\d/;
+if (!DATE_PATTERN.test(ENTRY) || !ENTRY.includes(" — ")) {
+  throw new Error("entry must name a year and give its reason after ' — '");
+}
+
 const length = [...ENTRY].length;
 if (length < 1 || length > MAX_CHARS) {
   throw new Error(`entry must be 1-${MAX_CHARS} characters, got ${length}`);
